@@ -1,0 +1,14 @@
+# Materiais da disciplina (não redistribuir)
+slides/
+Plano_Curso_DCC042-2026-3.pdf
+
+# Capturas de pacotes e logs temporários
+*.pcap
+*.pcapng
+*.log
+*.tmp
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
