@@ -22,8 +22,15 @@ ip link set "${BRIDGE}" type bridge stp_state 0
 ip addr add "${GW_IP}/${SUBNET_MASK}" dev "${BRIDGE}"
 ip link set "${BRIDGE}" up
 
-# Permite encaminhamento L2 exclusivo dentro da bridge isolada quando
-# net.bridge.bridge-nf-call-iptables=1 e FORWARD policy=DROP (ex.: Docker presente no WSL2)
+# Permite encaminhamento L2 puro dentro da bridge isolada quando
+# net.bridge.bridge-nf-call-iptables=1 (ex.: Docker presente no WSL2)
+if [[ -f /proc/sys/net/bridge/bridge-nf-call-iptables ]]; then
+  if [[ ! -f /run/dcc042-bridge-nf.prev ]]; then
+    cat /proc/sys/net/bridge/bridge-nf-call-iptables > /run/dcc042-bridge-nf.prev
+  fi
+  sysctl -q -w net.bridge.bridge-nf-call-iptables=0 || true
+fi
+
 if command -v iptables >/dev/null 2>&1; then
   iptables -C FORWARD -i "${BRIDGE}" -o "${BRIDGE}" -j ACCEPT 2>/dev/null || \
     iptables -I FORWARD 1 -i "${BRIDGE}" -o "${BRIDGE}" -j ACCEPT

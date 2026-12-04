@@ -44,6 +44,8 @@ case "${MODE}" in
     echo "==> Aplicando parâmetros didáticos dos slides no namespace target:"
     ip netns exec target sysctl -w net.ipv4.tcp_syncookies=0
     ip netns exec target sysctl -w net.ipv4.tcp_max_syn_backlog=256
+    ip netns exec target sysctl -q -w net.ipv4.conf.all.rp_filter=0
+    ip netns exec target sysctl -q -w net.ipv4.conf.eth0.rp_filter=0
     ;;
   protegido)
     start_telnet

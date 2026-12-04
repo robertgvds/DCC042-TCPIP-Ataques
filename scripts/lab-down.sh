@@ -31,6 +31,12 @@ if command -v iptables >/dev/null 2>&1; then
   iptables -D FORWARD -i "${BRIDGE}" -o "${BRIDGE}" -j ACCEPT 2>/dev/null || true
 fi
 
+if [[ -f /run/dcc042-bridge-nf.prev ]] && [[ -f /proc/sys/net/bridge/bridge-nf-call-iptables ]]; then
+  PREV_VAL="$(cat /run/dcc042-bridge-nf.prev)"
+  sysctl -q -w "net.bridge.bridge-nf-call-iptables=${PREV_VAL}" || true
+  rm -f /run/dcc042-bridge-nf.prev
+fi
+
 if ip link show "${BRIDGE}" >/dev/null 2>&1; then
   echo "==> Removendo bridge '${BRIDGE}'..."
   ip link set "${BRIDGE}" down || true
