@@ -2,9 +2,12 @@
 slides/
 Plano_Curso_DCC042-2026-3.pdf
 
-# Capturas de pacotes e logs temporários
+# Capturas de pacotes, vídeos e logs temporários
 *.pcap
 *.pcapng
+*.mp4
+*.mkv
+*.mov
 *.log
 *.tmp
 
